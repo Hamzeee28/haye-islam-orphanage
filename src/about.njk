@@ -1,0 +1,84 @@
+---
+layout: base.njk
+title: About Us
+description: Who we are, who runs the orphanage and how donations are used.
+permalink: /about/
+---
+<section class="page-head">
+  <div class="wrap narrow center">
+    <p class="eyebrow">About us</p>
+    <h1>64 children. One home. A lot of love.</h1>
+    <p class="lead">{{ site.name }} in {{ site.location }} cares for 64 children aged 3 to 15. It operates under the {{ site.parentOrg }}.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap two-col">
+    <div class="prose">
+      <h2>Who we are</h2>
+      <p>{{ site.name }} is home to 64 children between the ages of 3 and 15. Zanul Abdin runs the orphanage, and a staff in Lahore looks after the children every day: cooking, cleaning, caring for them and keeping them safe.</p>
+      <p>A small team of volunteers in the United States supports the orphanage. They give their own money and time to raise funds, handle donations and keep donors up to date.</p>
+      <h2>What the children need right now</h2>
+      <p>The children sleep on the floor of the masjid. Winters in Lahore have been getting colder, with nights in the low 40s °F (about 5 °C). We recently bought blankets, but 3 or 4 children still share each one. We're now buying mattresses and working toward <strong>no more than 2 children per blanket</strong>.</p>
+      <p><a class="btn btn-donate" href="/donate/?project=mattresses">Help this winter</a></p>
+    </div>
+    <img class="rounded" src="/images/updates/hero.svg" alt="Children at {{ site.name }}">
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow">The people behind it</p>
+      <h2>Our team</h2>
+    </div>
+    <div class="team-grid">
+      {% for v in team.volunteers %}
+      <div class="team-card">
+        {% if v.photo %}<img src="{{ v.photo }}" alt="{{ v.name }}">{% else %}<div class="avatar">{{ v.name | initials }}</div>{% endif %}
+        <h3>{{ v.name }}</h3>
+        <p class="role">{{ v.role }} · {{ v.location }}</p>
+        <p>{{ v.bio }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="transparency">
+  <div class="wrap two-col">
+    <div>
+      <p class="eyebrow">Transparency</p>
+      <h2>How donations are used</h2>
+      {% if team.spending.length %}
+      <div class="spend">
+        {% for s in team.spending %}
+        <div class="spend-row">
+          <span>{{ s.label }}</span>
+          <div class="spend-bar"><span style="width: {{ s.percent }}%"></span></div>
+          <strong>{{ s.percent }}%</strong>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p>Donations pay for the children's needs: bedding, food, clothing and daily care. We post updates with photos showing what was bought. Want the details behind a purchase? Just ask.</p>
+      {% endif %}
+    </div>
+    <div class="doc-box">
+      <h3>Organization details</h3>
+      {% if team.reports.length %}
+      <ul class="doc-list">
+        {% for r in team.reports %}<li><a href="{{ r.url }}">{{ r.title }}</a></li>{% endfor %}
+      </ul>
+      {% endif %}
+      <dl class="facts">
+        <dt>Orphanage</dt><dd>{{ site.name }}, {{ site.location }}</dd>
+        <dt>Operated under</dt><dd>{{ site.parentOrg }}</dd>
+        <dt>US nonprofit</dt><dd>{{ site.nonprofit.legalName }}</dd>
+        <dt>Status</dt><dd>US {{ site.nonprofit.status }}</dd>
+        <dt>EIN</dt><dd>{{ site.nonprofit.ein }}</dd>
+      </dl>
+      <p class="small">Questions? Email <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>.</p>
+    </div>
+  </div>
+</section>

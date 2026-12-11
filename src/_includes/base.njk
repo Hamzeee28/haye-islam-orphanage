@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} · {% endif %}{{ site.name }}</title>
+  <meta name="description" content="{{ description or summary or site.tagline }}">
+  <meta property="og:title" content="{{ title or site.name }}">
+  <meta property="og:description" content="{{ description or summary or site.tagline }}">
+  {% if cover %}<meta property="og:image" content="{{ site.url }}{{ cover }}">{% endif %}
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  {% if site.draftBanner %}<div class="draft-banner">{{ site.draftBanner }}</div>{% endif %}
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/favicon.svg" alt="" width="36" height="36">
+        <span>{{ site.name }}</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="nav" class="site-nav">
+        {% set links = [["/projects/","Projects"],["/updates/","Updates"],["/gallery/","Gallery"],["/about/","About Us"],["/contact/","Contact"]] %}
+        {% for l in links %}
+          <a href="{{ l[0] }}"{% if page.url.startsWith(l[0]) %} aria-current="page"{% endif %}>{{ l[1] }}</a>
+        {% endfor %}
+        <a class="btn btn-donate" href="/donate/">Donate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-brand">{{ site.name }}</p>
+        <p>{{ site.tagline }}</p>
+        <p class="trust-line">{{ site.nonprofit.legalName }} is a registered {{ site.nonprofit.status }} nonprofit. EIN {{ site.nonprofit.ein }}. Donations are tax-deductible to the extent allowed by law.</p>
+      </div>
+      <div>
+        <p class="footer-head">Explore</p>
+        <ul>
+          <li><a href="/projects/">Projects that need support</a></li>
+          <li><a href="/updates/">Latest updates</a></li>
+          <li><a href="/gallery/">Photo gallery</a></li>
+          <li><a href="/about/">Who we are</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-head">Get in touch</p>
+        <ul>
+          <li><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>
+          <li><a href="https://wa.me/{{ site.contact.whatsapp }}">WhatsApp {{ site.contact.phone }}</a></li>
+          {% if site.contact.social.facebook %}<li><a href="{{ site.contact.social.facebook }}">Facebook</a></li>{% endif %}
+          {% if site.contact.social.instagram %}<li><a href="{{ site.contact.social.instagram }}">Instagram</a></li>{% endif %}
+          {% if site.contact.social.youtube %}<li><a href="{{ site.contact.social.youtube }}">YouTube</a></li>{% endif %}
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">© {{ build.year }} {{ site.name }} · {{ site.parentOrg }}. US fundraising run by volunteers.</div>
+  </footer>
+
+  <a class="mobile-donate" href="/donate/">Donate</a>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

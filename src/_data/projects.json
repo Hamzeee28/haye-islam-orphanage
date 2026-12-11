@@ -1,0 +1,26 @@
+{
+  "items": [
+    {
+      "slug": "mattresses",
+      "title": "Mattresses for 64 Children",
+      "summary": "The children sleep on the masjid floor, and winter nights reach the low 40s °F. We're buying mattresses now so every child sleeps off the cold floor.",
+      "goal": 0,
+      "raised": 0,
+      "status": "active",
+      "urgent": true,
+      "deadline": "",
+      "image": "/images/updates/mattresses.svg"
+    },
+    {
+      "slug": "blankets",
+      "title": "Two Children per Blanket",
+      "summary": "We recently bought blankets, but 3 or 4 children still share each one. Our goal is enough blankets that no more than 2 children share.",
+      "goal": 0,
+      "raised": 0,
+      "status": "active",
+      "urgent": true,
+      "deadline": "",
+      "image": "/images/updates/blankets.svg"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+# Pages CMS (https://pagescms.org) — lets volunteers edit the site in a browser.
+media:
+  input: src/images/uploads
+  output: /images/uploads
+
+content:
+  - name: updates
+    label: Updates (blog posts)
+    type: collection
+    path: src/updates
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, author]
+      sort: [date]
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: author, label: Posted by, type: string }
+      - { name: summary, label: Short summary (1-2 sentences), type: text, required: true }
+      - { name: cover, label: Main photo, type: image }
+      - name: project
+        label: Related project (optional)
+        type: select
+        options:
+          values: [mattresses, blankets]
+      - name: images
+        label: More photos
+        type: object
+        list: true
+        fields:
+          - { name: src, label: Photo, type: image }
+          - { name: caption, label: Caption, type: string }
+      - { name: body, label: Story, type: rich-text }
+
+  - name: projects
+    label: Projects
+    type: file
+    path: src/_data/projects.json
+    format: json
+    fields:
+      - name: items
+        label: Projects
+        type: object
+        list: true
+        fields:
+          - { name: slug, label: "Short ID (no spaces, e.g. clean-water)", type: string, required: true }
+          - { name: title, label: Title, type: string, required: true }
+          - { name: summary, label: Description, type: text }
+          - { name: goal, label: Goal ($), type: number }
+          - { name: raised, label: Raised so far ($), type: number }
+          - name: status
+            label: Status
+            type: select
+            options: { values: [active, completed] }
+          - { name: urgent, label: Mark as urgent, type: boolean }
+          - { name: deadline, label: Deadline (optional), type: date }
+          - { name: image, label: Photo, type: image }
+
+  - name: gallery
+    label: Gallery (photos not tied to an update)
+    type: file
+    path: src/_data/gallery.json
+    format: json
+    fields:
+      - name: items
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - { name: src, label: Photo, type: image }
+          - { name: caption, label: Caption, type: string }
+          - { name: date, label: Date, type: date }

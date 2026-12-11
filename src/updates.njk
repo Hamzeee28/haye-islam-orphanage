@@ -1,0 +1,37 @@
+---
+layout: base.njk
+title: Updates
+description: News, photos and progress from the home, newest first.
+permalink: /updates/
+---
+{% import "macros.njk" as m %}
+<section class="page-head">
+  <div class="wrap narrow center">
+    <p class="eyebrow">Updates</p>
+    <h1>News from the home</h1>
+    <p class="lead">What your support made possible, newest first. Keep scrolling for older posts.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap narrow">
+    <div class="feed" data-feed data-page-size="5">
+      {% for post in collections.updates %}
+      <article class="feed-item">
+        <p class="post-meta"><time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>{% if post.data.author %} · {{ post.data.author }}{% endif %}</p>
+        <h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
+        {% if post.data.cover %}<a href="{{ post.url }}"><img class="feed-cover" src="{{ post.data.cover }}" alt="" loading="lazy"></a>{% endif %}
+        <div class="prose">{{ post.content | safe }}</div>
+        {% if post.data.images and post.data.images.length %}
+        <div class="photo-strip">
+          {% for img in post.data.images %}<a href="{{ img.src }}" data-lightbox data-caption="{{ img.caption }}"><img src="{{ img.src }}" alt="{{ img.caption }}" loading="lazy"></a>{% endfor %}
+        </div>
+        {% endif %}
+        {% set proj = projects.items | findProject(post.data.project) %}
+        {% if proj %}<a class="chip" href="/projects/#{{ proj.slug }}">Project: {{ proj.title }}</a>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    <div class="feed-sentinel" data-feed-sentinel><button class="btn btn-ghost" type="button">Show older updates</button></div>
+    <p class="feed-end" data-feed-end hidden>You've reached the first update. Thank you for following along.</p>
+  </div>
+</section>

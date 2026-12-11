@@ -1,0 +1,93 @@
+---
+layout: base.njk
+---
+{% import "macros.njk" as m %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">{{ site.location }} · {{ site.parentOrg }}</p>
+      <h1>{{ site.tagline }}</h1>
+      <p class="lead">{{ site.intro }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-donate btn-lg" href="/donate/?project=mattresses">Keep a child warm</a>
+        <a class="btn btn-ghost btn-lg" href="/projects/">See our projects</a>
+      </div>
+      <p class="hero-trust">✓ US {{ site.nonprofit.status }} · EIN {{ site.nonprofit.ein }} · Tax-deductible</p>
+    </div>
+    <div class="hero-img">
+      <img src="/images/updates/hero.svg" alt="Children at {{ site.name }}">
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap stats-grid">
+    {% for s in site.stats %}
+    <div class="stat"><strong>{{ s.value }}</strong><span>{{ s.label }}</span></div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Needs support now</p>
+        <h2>Current projects</h2>
+      </div>
+      <a class="link-arrow" href="/projects/">All projects →</a>
+    </div>
+    <div class="card-grid">
+      {% for p in projects.items %}{% if p.status == "active" %}{{ m.projectCard(p) }}{% endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="wrap">
+    <div class="section-head center">
+      <p class="eyebrow">What your gift does</p>
+      <h2>Your gift keeps a child warm this winter</h2>
+    </div>
+    <div class="impact-grid">
+      {% for i in site.impact %}
+      <a class="impact-card" href="/donate/?amount={{ i.amount }}">
+        <strong>{{ i.amount | usd }}</strong>
+        <span>{{ i.label }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">From the home</p>
+        <h2>Latest updates</h2>
+      </div>
+      <a class="link-arrow" href="/updates/">All updates →</a>
+    </div>
+    <div class="post-list post-list-3">
+      {% for post in collections.updates | limit(3) %}{{ m.postCard(post) }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="wrap trust-grid">
+    <div>
+      <p class="eyebrow">Why donors trust us</p>
+      <h2>Real people, real needs, posted openly.</h2>
+      <p>Zanul Abdin and the orphanage staff care for the children in Lahore every day. A small team of US volunteers gives its own time to raise funds and report back to donors, so you can see what your gift bought.</p>
+      <a class="btn btn-light" href="/about/">Meet the team</a>
+    </div>
+    <ul class="trust-list">
+      <li><strong>Registered {{ site.nonprofit.status }}</strong>EIN {{ site.nonprofit.ein }}. Every gift is tax-deductible, and you get a receipt by email.</li>
+      <li><strong>Volunteer-run in the US</strong>Our US team is unpaid and gives its own time to raise funds and manage donations.</li>
+      <li><strong>Under the {{ site.parentOrg }}</strong>The orphanage operates under the {{ site.parentOrg }} in Lahore.</li>
+      <li><strong>Updates with photos</strong>We post what was bought and how the children are doing, so you can see your gift at work.</li>
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+---
+layout: base.njk
+title: Gallery
+description: Photos of the children, the home and our projects.
+permalink: /gallery/
+---
+<section class="page-head">
+  <div class="wrap narrow center">
+    <p class="eyebrow">Gallery</p>
+    <h1>Life at the home</h1>
+    <p class="lead">Photos from our projects and everyday life. Tap a photo to enlarge it.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    {% if not collections.galleryImages.length %}<p class="center lead">Photos from the orphanage are coming soon.</p>{% endif %}
+    <div class="masonry">
+      {% for img in collections.galleryImages %}
+      <figure>
+        <a href="{{ img.src }}" data-lightbox data-caption="{{ img.caption }}"><img src="{{ img.src }}" alt="{{ img.caption }}" loading="lazy"></a>
+        <figcaption>{{ img.caption }}{% if img.postUrl %} · <a href="{{ img.postUrl }}">read update</a>{% endif %}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>

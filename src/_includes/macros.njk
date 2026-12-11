@@ -1,0 +1,37 @@
+{% macro projectCard(p) %}
+{% set pct = p.raised | percent(p.goal) %}
+<article class="project-card{% if p.status == 'completed' %} is-complete{% endif %}" id="{{ p.slug }}">
+  <div class="project-img">
+    <img src="{{ p.image }}" alt="{{ p.title }}" loading="lazy">
+    {% if p.urgent %}<span class="badge badge-urgent">Urgent</span>{% endif %}
+    {% if p.status == "completed" %}<span class="badge badge-done">Fully funded</span>{% endif %}
+  </div>
+  <div class="project-body">
+    <h3>{{ p.title }}</h3>
+    <p>{{ p.summary }}</p>
+    {% if p.goal %}
+    <div class="progress"><span style="width: {{ pct }}%"></span></div>
+    <p class="progress-label"><strong>{{ p.raised | usd }}</strong> of {{ p.goal | usd }} · {{ pct }}%{% if p.deadline and p.status != "completed" %} · by {{ p.deadline | readableDate }}{% endif %}</p>
+    {% else %}
+    <p class="progress-label">Underway now · funding goal coming soon</p>
+    {% endif %}
+    {% if p.status != "completed" %}
+    <a class="btn btn-donate btn-block" href="/donate/?project={{ p.slug }}">Give to this project</a>
+    {% else %}
+    <a class="btn btn-ghost btn-block" href="/updates/">See the result</a>
+    {% endif %}
+  </div>
+</article>
+{% endmacro %}
+
+{% macro postCard(post) %}
+<article class="post-card">
+  {% if post.data.cover %}<a class="post-card-img" href="{{ post.url }}"><img src="{{ post.data.cover }}" alt="" loading="lazy"></a>{% endif %}
+  <div class="post-card-body">
+    <p class="post-meta"><time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>{% if post.data.author %} · {{ post.data.author }}{% endif %}</p>
+    <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+    <p>{{ post.data.summary }}</p>
+    <a class="read-more" href="{{ post.url }}">Read update →</a>
+  </div>
+</article>
+{% endmacro %}

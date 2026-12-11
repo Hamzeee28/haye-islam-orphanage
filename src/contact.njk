@@ -1,0 +1,33 @@
+---
+layout: base.njk
+title: Contact
+description: Get in touch with our volunteer team.
+permalink: /contact/
+---
+<section class="page-head">
+  <div class="wrap narrow center">
+    <p class="eyebrow">Contact</p>
+    <h1>We'd love to hear from you</h1>
+    <p class="lead">Questions about donating, volunteering, visiting the home or organizing a fundraiser? A volunteer will reply within two days.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap contact-grid">
+    <a class="contact-card" href="mailto:{{ site.contact.email }}">
+      <span class="icon">✉</span><h3>Email</h3><p>{{ site.contact.email }}</p>
+    </a>
+    <a class="contact-card" href="https://wa.me/{{ site.contact.whatsapp }}">
+      <span class="icon">✆</span><h3>Phone & WhatsApp</h3><p>{{ site.contact.phone }}</p>
+    </a>
+    <div class="contact-card">
+      <span class="icon">⌂</span><h3>US mailing address</h3><p>{% for l in site.contact.usAddress %}{{ l }}<br>{% endfor %}</p>
+    </div>
+    <div class="contact-card">
+      <span class="icon">❖</span><h3>The home</h3><p>{% for l in site.contact.homeAddress %}{{ l }}<br>{% endfor %}</p><p class="small">Visits by appointment, to protect the children.</p>
+    </div>
+  </div>
+  <div class="wrap narrow center help-box">
+    <h2>Other ways to help</h2>
+    <p>Hold a fundraiser at your mosque, church, school or workplace. Ask your employer to match your gift. Share our updates with friends. Email us and we'll send flyers, photos and a donation link you can share.</p>
+  </div>
+</section>

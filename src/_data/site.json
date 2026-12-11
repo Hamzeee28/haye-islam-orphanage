@@ -1,0 +1,48 @@
+{
+  "draftBanner": "Draft preview: some details (EIN, contact info, photos, costs) are still placeholders.",
+  "name": "Haye Islam Orphanage",
+  "shortName": "Haye Islam",
+  "tagline": "Keeping 64 children warm, fed and cared for in Lahore, Pakistan.",
+  "intro": "64 children, ages 3 to 15, live at Haye Islam Orphanage in Lahore. Right now they sleep on the floor of the masjid, and winter nights are dropping into the low 40s °F. Your support buys blankets, mattresses and daily care.",
+  "location": "Lahore, Pakistan",
+  "parentOrg": "Hashmi Welfare Trust",
+  "founded": "",
+  "url": "https://example.org",
+  "nonprofit": {
+    "legalName": "[US 501(c)(3) legal name]",
+    "status": "501(c)(3)",
+    "ein": "XX-XXXXXXX"
+  },
+  "stats": [
+    { "value": "64", "label": "children in our care" },
+    { "value": "3–15", "label": "years old" },
+    { "value": "3–4", "label": "children share each blanket today" },
+    { "value": "2", "label": "per blanket: our winter goal" }
+  ],
+  "impact": [
+    { "amount": 25, "label": "helps buy a warm blanket" },
+    { "amount": 50, "label": "helps buy a mattress so a child is off the cold floor" },
+    { "amount": 100, "label": "helps with a month of food and daily care" },
+    { "amount": 250, "label": "goes toward bedding for a whole group of children" }
+  ],
+  "donate": {
+    "donationUrl": "#",
+    "monthlyUrl": "#",
+    "embedUrl": "",
+    "provider": "Zeffy",
+    "zelle": { "recipient": "donate@example.org", "name": "[Zelle account name]" },
+    "check": {
+      "payableTo": "[US 501(c)(3) legal name]",
+      "address": ["PO Box 0000", "City, ST 00000"]
+    },
+    "wireNote": "For bank wires, stock gifts or employer matching, email us and a volunteer will send details."
+  },
+  "contact": {
+    "email": "hello@example.org",
+    "phone": "+1 (555) 000-0000",
+    "whatsapp": "15550000000",
+    "usAddress": ["PO Box 0000", "City, ST 00000", "United States"],
+    "homeAddress": ["Haye Islam Orphanage", "Lahore, Punjab", "Pakistan"],
+    "social": { "facebook": "", "instagram": "", "youtube": "" }
+  }
+}

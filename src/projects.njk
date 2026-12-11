@@ -1,0 +1,26 @@
+---
+layout: base.njk
+title: Projects
+description: Projects underway at the home that need your support.
+permalink: /projects/
+---
+{% import "macros.njk" as m %}
+<section class="page-head">
+  <div class="wrap narrow center">
+    <p class="eyebrow">Projects</p>
+    <h1>What we're working on</h1>
+    <p class="lead">Each project has a clear goal and a running total. Give to the one that matters most to you, or give generally and we'll put it where the need is greatest.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2 class="sub-head">Needs support</h2>
+    <div class="card-grid">
+      {% for p in projects.items %}{% if p.status == "active" %}{{ m.projectCard(p) }}{% endif %}{% endfor %}
+    </div>
+    <h2 class="sub-head">Completed with your help</h2>
+    <div class="card-grid">
+      {% for p in projects.items %}{% if p.status == "completed" %}{{ m.projectCard(p) }}{% endif %}{% endfor %}
+    </div>
+  </div>
+</section>

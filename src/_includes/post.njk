@@ -1,0 +1,39 @@
+---
+layout: base.njk
+---
+{% set proj = projects.items | findProject(project) %}
+<article class="post-page">
+  <header class="wrap narrow post-header">
+    <a class="back-link" href="/updates/">← All updates</a>
+    <p class="post-meta"><time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>{% if author %} · {{ author }}{% endif %}</p>
+    <h1>{{ title }}</h1>
+    {% if proj %}<a class="chip" href="/projects/#{{ proj.slug }}">Project: {{ proj.title }}</a>{% endif %}
+  </header>
+  {% if cover %}<figure class="wrap post-cover"><img src="{{ cover }}" alt="{{ title }}"></figure>{% endif %}
+  <div class="wrap narrow prose">
+    {{ content | safe }}
+  </div>
+  {% if images and images.length %}
+  <div class="wrap narrow">
+    <div class="photo-grid">
+      {% for img in images %}
+      <figure><a href="{{ img.src }}" data-lightbox data-caption="{{ img.caption }}"><img src="{{ img.src }}" alt="{{ img.caption }}" loading="lazy"></a>{% if img.caption %}<figcaption>{{ img.caption }}</figcaption>{% endif %}</figure>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+  {% if proj and proj.status == "active" %}
+  <aside class="wrap narrow">
+    <div class="post-cta">
+      <div>
+        <p class="eyebrow">This project still needs help</p>
+        <h3>{{ proj.title }}</h3>
+        {% set pct = proj.raised | percent(proj.goal) %}
+        {% if proj.goal %}<div class="progress"><span style="width: {{ pct }}%"></span></div>
+        <p class="progress-label"><strong>{{ proj.raised | usd }}</strong> raised of {{ proj.goal | usd }} ({{ pct }}%)</p>{% else %}<p class="progress-label">{{ proj.summary }}</p>{% endif %}
+      </div>
+      <a class="btn btn-donate" href="/donate/?project={{ proj.slug }}">Support this project</a>
+    </div>
+  </aside>
+  {% endif %}
+</article>

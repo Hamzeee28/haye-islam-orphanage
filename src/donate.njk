@@ -1,0 +1,76 @@
+---
+layout: base.njk
+title: Donate
+description: Give once or monthly. Tax-deductible for US donors.
+permalink: /donate/
+---
+<section class="page-head">
+  <div class="wrap narrow center">
+    <p class="eyebrow">Donate</p>
+    <h1>Help keep 64 children warm this winter</h1>
+    <p class="lead">The children sleep on the masjid floor, and nights are in the low 40s °F. Your gift buys mattresses and blankets now, and monthly gifts cover food and daily care all year. Gifts are tax-deductible, and you get a receipt by email.</p>
+    <p class="project-note" data-project-note hidden></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap donate-grid">
+    <div class="donate-main">
+      <div class="panel">
+        <h2>Give online</h2>
+        <p>Card, Apple Pay, Google Pay or bank (ACH), handled securely by {{ site.donate.provider }}.</p>
+        <div class="amounts">
+          {% for i in site.impact %}
+          <a class="amount" href="{{ site.donate.donationUrl }}" data-amount="{{ i.amount }}"><strong>{{ i.amount | usd }}</strong><span>{{ i.label }}</span></a>
+          {% endfor %}
+        </div>
+        {% if site.donate.embedUrl %}
+        <iframe class="donate-embed" title="Donation form" src="{{ site.donate.embedUrl }}" allowpaymentrequest allowtransparency="true"></iframe>
+        {% else %}
+        <div class="donate-buttons">
+          <a class="btn btn-donate btn-lg" href="{{ site.donate.monthlyUrl }}">Give monthly</a>
+          <a class="btn btn-ghost btn-lg" href="{{ site.donate.donationUrl }}">Give once</a>
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="panel">
+        <h2>Other ways to give</h2>
+        <div class="ways">
+          <div>
+            <h3>Zelle</h3>
+            <p>Send to <strong>{{ site.donate.zelle.recipient }}</strong><br>({{ site.donate.zelle.name }})</p>
+            <p class="small">Add your email in the memo so we can send your tax receipt.</p>
+          </div>
+          <div>
+            <h3>Check by mail</h3>
+            <p>Payable to <strong>{{ site.donate.check.payableTo }}</strong><br>{% for line in site.donate.check.address %}{{ line }}<br>{% endfor %}</p>
+          </div>
+          <div>
+            <h3>Wire, stock or employer match</h3>
+            <p>{{ site.donate.wireNote }}</p>
+            <a href="mailto:{{ site.contact.email }}?subject=Donation%20question">{{ site.contact.email }}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="donate-side">
+      <div class="panel panel-tint">
+        <h3>Your gift is in good hands</h3>
+        <ul class="check-list">
+          <li>Registered US {{ site.nonprofit.status }}, EIN {{ site.nonprofit.ein }}</li>
+          <li>US team is all volunteers</li>
+          <li>Orphanage run by Zanul Abdin under the {{ site.parentOrg }}</li>
+          <li>Tax receipt emailed for every gift</li>
+          <li>Photos and updates posted regularly</li>
+        </ul>
+        <a href="/about/">Meet the team →</a>
+      </div>
+      <div class="panel">
+        <h3>Questions?</h3>
+        <p>Email <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a> or message us on <a href="https://wa.me/{{ site.contact.whatsapp }}">WhatsApp</a>.</p>
+      </div>
+    </aside>
+  </div>
+</section>
